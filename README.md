@@ -1,4 +1,15 @@
+![ma-hogar: panel de gestión del hogar](docs/img/banner.jpg)
+
 # ma-hogar
+
+![Versión 1.0.0](https://img.shields.io/badge/versi%C3%B3n-1.0.0-blue)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](#instalación-con-docker)
+![Raspberry Pi: ARM64](https://img.shields.io/badge/Raspberry%20Pi-ARM64-A22846?logo=raspberrypi&logoColor=white)
+[![Compatible con Home Assistant](https://img.shields.io/badge/Home%20Assistant-compatible-18BCF2?logo=homeassistant&logoColor=white)](docs/home-assistant.md)
 
 Panel familiar autoalojado y en español: el tiempo, el calendario, la domótica, las noticias y los gastos de casa en una sola web. Funciona en un PC o en una Raspberry Pi, y tus datos se quedan en tu equipo.
 
