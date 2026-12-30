@@ -1,0 +1,11 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../frontend/app.js'),'utf8');
+const click=source.slice(source.indexOf('async function handleClick('),source.indexOf('async function handleSubmit('));
+function setup(){const storage={};let renders=0,shells=0,uploads=0;const c=vm.createContext({S:{loading:false},tabletMode:false,sidebarCompact:false,document:{body:{classList:{toggle:()=>{}}}},dashboardDraft:null,dashboardBlocks:[['weather','Tiempo'],['news','Noticias']],localStorage:{setItem:(k,v)=>storage[k]=v},dashboardKey:()=>'ma-inicio-normal',dashboardConfig:()=>[{id:'weather',visible:true,wide:false},{id:'news',visible:true,wide:true}],shell:()=>shells++,renderPage:()=>renders++,toast:()=>{},api:async()=>{uploads++;return {status:'registered'}},errText:e=>String(e)});vm.runInContext(click+';this.state=()=>({tabletMode,sidebarCompact,dashboardDraft});',c);return {c,storage,stats:()=>({renders,shells,uploads})}}
+const event=(action,id='')=>({type:'click',target:{closest:()=>({dataset:{action,id},matches:()=>false})}});
+test('tablet button toggles and persists mode',async()=>{const {c,storage,stats}=setup();await c.handleClick(event('tablet-toggle'));assert.equal(c.state().tabletMode,true);assert.equal(storage['ma-tablet'],'1');assert.equal(stats().shells,1);await c.handleClick(event('tablet-toggle'));assert.equal(c.state().tabletMode,false)});
+test('dashboard editing reorders and saves',async()=>{const {c,storage}=setup();await c.handleClick(event('dashboard-edit'));await c.handleClick(event('dashboard-down','weather'));await c.handleClick(event('dashboard-save'));assert.equal(JSON.parse(storage['ma-inicio-normal'])[0].id,'news')});
+test('sidebar compact mode persists and updates accessible control',async()=>{const {c,storage}=setup(),attrs={};const button={dataset:{action:'sidebar-toggle'},matches:()=>false,setAttribute:(k,v)=>attrs[k]=v};await c.handleClick({type:'click',target:{closest:()=>button}});assert.equal(c.state().sidebarCompact,true);assert.equal(storage['ma-sidebar-compact'],'1');assert.equal(attrs['aria-label'],'Expandir menú');assert.equal(attrs['aria-pressed'],'true')});
